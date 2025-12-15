@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url = env("DATABASE_URL")
+}
+
+// Modelo para a tabela `Users`
+model User {
+  id          Int      @id @default(autoincrement())
+  nome        String   @db.VarChar(191)
+  idade  Int
+
+  // Relacionamentos
+  filme     Filme[]
+}
+
+// Modelo para a tabela `Filmes`
+model Filme {
+  id            Int      @id @default(autoincrement())
+  titulo          String   @db.VarChar(191)
+  sinopse String   @db.VarChar(191)
+  status  String  @db.VarChar(15)
+  data_de_lancamento DateTime
+  id_users     Int
+
+  // Relacionamentos
+  user         User    @relation(fields: [id_users], references: [id], onDelete: Cascade)
+
+  // Definição da chave estrangeira
+  @@index([id_users], name: "Filmes_id_users_fkey")
+}
+
